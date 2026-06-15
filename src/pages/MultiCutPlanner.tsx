@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useDatabase } from '../hooks/useDatabase';
 import { useHistory } from './CuttingRecords/hooks/useHistory';
-import { normalizeId } from '../utils/stewardship';
+import { normalizeId, normalizeOrderNumber } from '../utils/stewardship';
 
 interface CutPlan {
   id: string;
@@ -28,7 +28,7 @@ const MultiCutPlanner: React.FC = () => {
 
   const addCut = () => {
     if (newCutLength <= 0) return;
-    setCuts([...cuts, { id: crypto.randomUUID(), length: newCutLength, orderNumber: newOrderNumber }]);
+    setCuts([...cuts, { id: crypto.randomUUID(), length: newCutLength, orderNumber: normalizeOrderNumber(newOrderNumber) }]);
     setNewCutLength(0);
     setNewOrderNumber('');
   };
@@ -40,7 +40,13 @@ const MultiCutPlanner: React.FC = () => {
 
   const savePlan = async () => {
     if (!db || !wireId || cuts.length === 0) return;
-    const plan: CutPlan = { id: crypto.randomUUID(), wireId, totalReelLength: totalLength, cuts, timestamp: Date.now() };
+    const plan: CutPlan = {
+      id: crypto.randomUUID(),
+      wireId: normalizeId(wireId),
+      totalReelLength: totalLength,
+      cuts: cuts.map(c => ({ ...c, orderNumber: normalizeOrderNumber(c.orderNumber) })),
+      timestamp: Date.now()
+    };
     await db.put('multicutPlanner', plan);
     setPlans([plan, ...plans]);
     setWireId('');
@@ -89,7 +95,7 @@ const MultiCutPlanner: React.FC = () => {
             <div className="pt-4 border-t border-gray-100 dark:border-slate-700">
                <h3 className="text-sm font-bold header-gradient uppercase mb-2">Add New Cut</h3>
                <div className="flex gap-2">
-                 <input value={newOrderNumber} onChange={e => setNewOrderNumber(normalizeId(e.target.value))} className="input-premium flex-1" placeholder="Order #" />
+                 <input value={newOrderNumber} onChange={e => setNewOrderNumber(normalizeOrderNumber(e.target.value))} className="input-premium flex-1" placeholder="Order #" />
                  <input type="number" value={newCutLength || ''} onChange={e => setNewCutLength(parseFloat(e.target.value))} className="input-premium w-24" placeholder="Len" />
                  <button onClick={addCut} className="bg-eecol-blue text-white p-2 rounded-3xl">＋</button>
                </div>

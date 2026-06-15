@@ -5,7 +5,7 @@ import InventoryItem from './components/InventoryItem';
 import InventoryStats from './components/InventoryStats';
 import { calculateInventoryStats } from './utils/logic';
 import { exportInventoryToCSV } from './utils/export';
-import { normalizeId } from '../../utils/stewardship';
+import { normalizeId, stewardRecord } from '../../utils/stewardship';
 
 const InventoryRecords: React.FC = () => {
   const { db, isReady } = useDatabase();
@@ -46,19 +46,18 @@ const InventoryRecords: React.FC = () => {
   const handleAddItem = async () => {
     if (!db) return;
 
-    const item: InventoryRecord = {
+    let item: InventoryRecord = {
       ...(editingId ? items.find(i => i.id === editingId) : {}),
       ...formData as InventoryRecord,
       id: editingId || crypto.randomUUID(),
       timestamp: editingId ? (items.find(i => i.id === editingId)?.timestamp || Date.now()) : Date.now(),
       createdAt: editingId ? (items.find(i => i.id === editingId)?.createdAt || Date.now()) : Date.now(),
-      updatedAt: Date.now(),
-      productCode: normalizeId(formData.productCode),
-      coilCode: normalizeId(formData.coilCode),
-      personName: normalizeId(formData.personName),
-      lineCode: normalizeId(formData.lineCode),
-      name: normalizeId(formData.productCode) // Mapping for legacy
+      updatedAt: Date.now()
     };
+
+    // Stewardship: Normalize all identification fields
+    item = stewardRecord(item, ['productCode', 'coilCode', 'personName', 'lineCode']);
+    item.name = item.productCode; // Synchronize legacy name field
 
     await db.put('inventoryRecords', item);
 
