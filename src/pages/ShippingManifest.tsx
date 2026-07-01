@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useDatabase } from '../hooks/useDatabase';
+import { normalizeOrderNumber, normalizeId } from '../utils/stewardship';
 
 const ShippingManifest: React.FC = () => {
   const { db } = useDatabase();
@@ -23,11 +24,11 @@ const ShippingManifest: React.FC = () => {
         const last = records.sort((a: any, b: any) => b.timestamp - a.timestamp)[0];
         setFormData({
             ...formData,
-            customerName: last.customerName || '',
-            wireId: last.wireId || '',
+            customerName: normalizeId(last.customerName),
+            wireId: normalizeId(last.wireId),
             targetAmount: last.cutLength?.toString() || '',
             targetAmountUnit: last.cutLengthUnit || 'm',
-            orderNumber: last.orderNumber || ''
+            orderNumber: normalizeOrderNumber(last.orderNumber || '')
         });
         alert('Last order details pulled from records.');
     }
@@ -73,7 +74,7 @@ const ShippingManifest: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                 <div>
                     <label className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Customer Name / Branch</label>
-                    <input value={formData.customerName} onChange={e => setFormData({...formData, customerName: e.target.value.toUpperCase()})} placeholder="EECOL CUSTOMER" className="input-premium w-full font-bold uppercase text-sm" />
+                    <input value={formData.customerName} onChange={e => setFormData({...formData, customerName: normalizeId(e.target.value)})} placeholder="EECOL CUSTOMER" className="input-premium w-full font-bold uppercase text-sm" />
                 </div>
                 <div>
                     <label className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Date</label>
@@ -83,7 +84,7 @@ const ShippingManifest: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                 <div>
                     <label className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Wire ID</label>
-                    <input value={formData.wireId} onChange={e => setFormData({...formData, wireId: e.target.value.toUpperCase()})} placeholder="TK6/3CU" className="input-premium w-full font-bold uppercase text-sm" />
+                    <input value={formData.wireId} onChange={e => setFormData({...formData, wireId: normalizeId(e.target.value)})} placeholder="TK6/3CU" className="input-premium w-full font-bold uppercase text-sm" />
                 </div>
                 <div>
                     <label className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Reel Amount</label>
@@ -96,7 +97,7 @@ const ShippingManifest: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                     <label className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Order # / IBT #</label>
-                    <input value={formData.orderNumber} onChange={e => setFormData({...formData, orderNumber: e.target.value.toUpperCase()})} placeholder="1234567" maxLength={7} className="input-premium w-full font-bold uppercase text-sm" />
+                    <input value={formData.orderNumber} onChange={e => setFormData({...formData, orderNumber: normalizeOrderNumber(e.target.value)})} placeholder="1234567" maxLength={7} className="input-premium w-full font-bold uppercase text-sm" />
                 </div>
                 <div>
                     <label className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Weight</label>

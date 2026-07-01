@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useDatabase } from '../hooks/useDatabase';
+import { normalizeId } from '../utils/stewardship';
 
 const machines = [
   'Manual Hand Coiler', 'Green Elec Coiler', 'Blue Elec Coiler',
@@ -22,8 +23,9 @@ const Calibration: React.FC = () => {
     const data: Record<string, any[]> = {};
     const allMs = await db!.getAll('calibrationMeasurements');
     for (const m of machines) {
+      const normalizedMachineName = normalizeId(m);
       data[m] = allMs
-        .filter((r: any) => r.machineName === m)
+        .filter((r: any) => normalizeId(r.machineName) === normalizedMachineName)
         .sort((a: any, b: any) => b.timestamp - a.timestamp)
         .slice(0, 3);
     }
@@ -49,7 +51,7 @@ const Calibration: React.FC = () => {
 
     await db!.update('calibrationMeasurements', {
       id: crypto.randomUUID(),
-      machineName,
+      machineName: normalizeId(machineName),
       tape: tapeNum,
       counter: counterNum,
       variance,
