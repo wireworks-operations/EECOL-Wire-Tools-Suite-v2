@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useDatabase } from '../hooks/useDatabase';
 import { useHistory } from './CuttingRecords/hooks/useHistory';
-import { normalizeId, normalizeOrderNumber } from '../utils/stewardship';
+import { normalizeId, normalizeOrderNumber, stewardRecord } from '../utils/stewardship';
 
 interface CutPlan {
   id: string;
@@ -40,13 +40,14 @@ const MultiCutPlanner: React.FC = () => {
 
   const savePlan = async () => {
     if (!db || !wireId || cuts.length === 0) return;
-    const plan: CutPlan = {
+    let plan: CutPlan = {
       id: crypto.randomUUID(),
-      wireId: normalizeId(wireId),
+      wireId: wireId,
       totalReelLength: totalLength,
-      cuts: cuts.map(c => ({ ...c, orderNumber: normalizeOrderNumber(c.orderNumber) })),
+      cuts: cuts.map(c => stewardRecord(c, ['orderNumber'])),
       timestamp: Date.now()
     };
+    plan = stewardRecord(plan, ['wireId']);
     await db.put('multicutPlanner', plan);
     setPlans([plan, ...plans]);
     setWireId('');
@@ -63,15 +64,15 @@ const MultiCutPlanner: React.FC = () => {
 
   const handleUndo = async () => {
     const prevState = undo();
-    if (prevState && db) {
-      await db.bulkPut('multicutPlanner', prevState, true);
+    if (db) {
+      await db.bulkPut('multicutPlanner', prevState || [], true);
     }
   };
 
   const handleRedo = async () => {
     const nextState = redo();
-    if (nextState && db) {
-      await db.bulkPut('multicutPlanner', nextState, true);
+    if (db) {
+      await db.bulkPut('multicutPlanner', nextState || [], true);
     }
   };
 
