@@ -109,7 +109,7 @@ const StopMarkCalculator: React.FC = () => {
                   <option value="offset_foot">1 Foot In (1 Foot Offset)</option>
                   <option value="custom">Custom Offset</option>
                 </select>
-                <p className="text-xs text-gray-500 mt-1 italic">The offset unit (1 ft or 1 m) is based on the 'Starting Mark' unit.</p>
+                <p className="text-xs text-gray-500 mt-1 italic">The offset unit (1 ft or 1 m) is based on the &apos;Starting Mark&apos; unit.</p>
               </div>
               <div className={`flex-1 ${reference !== 'custom' && 'invisible'}`}>
                 <label className="block text-xs font-semibold mb-1 text-eecol-blue">Custom Offset Value & Unit</label>

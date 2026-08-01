@@ -24,7 +24,7 @@ const MultiCutPlanner: React.FC = () => {
     if (isReady && db) {
       db.getAll<CutPlan>('multicutPlanner').then(data => setPlans(data.sort((a,b) => b.timestamp - a.timestamp)));
     }
-  }, [isReady, db]);
+  }, [isReady, db, setPlans]);
 
   const addCut = () => {
     if (newCutLength <= 0) return;

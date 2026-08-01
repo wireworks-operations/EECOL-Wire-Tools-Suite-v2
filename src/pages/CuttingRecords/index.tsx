@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useDatabase } from '../../hooks/useDatabase';
 import { useHistory } from './hooks/useHistory';
 import { CuttingRecord, WireCutListItem } from '../../types/database';
@@ -16,7 +16,6 @@ const CuttingRecords: React.FC = () => {
   const { db, isReady } = useDatabase();
   const { state: records, setState: setRecords, undo, redo, canUndo, canRedo } = useHistory<CuttingRecord[]>([]);
   const [wireList, setWireList] = useState<WireCutListItem[]>([]);
-  const [loading, setLoading] = useState(true);
 
   // UI State
   const [statsOpen, setStatsOpen] = useState(false);
@@ -43,6 +42,15 @@ const CuttingRecords: React.FC = () => {
   const [formData, setFormData] = useState<Partial<CuttingRecord>>(initialForm);
   const [editingId, setEditingId] = useState<string | null>(null);
 
+  const loadAllData = useCallback(async () => {
+    if (!db) return;
+    try {
+      const [r, wl] = await Promise.all([db.getAll<CuttingRecord>('cuttingRecords'), db.getAll<WireCutListItem>('wireCutList')]);
+      setRecords(r.sort((a, b) => b.timestamp - a.timestamp));
+      setWireList(wl.sort((a, b) => (a.position || 0) - (b.position || 0)));
+    } catch (err) { console.error(err); }
+  }, [db, setRecords]);
+
   useEffect(() => {
     if (isReady && db) {
       loadAllData();
@@ -50,17 +58,7 @@ const CuttingRecords: React.FC = () => {
         if (lastExport) setLastJsonExport(lastExport.value);
       });
     }
-  }, [isReady, db]);
-
-  const loadAllData = async () => {
-    if (!db) return;
-    setLoading(true);
-    try {
-      const [r, wl] = await Promise.all([db.getAll<CuttingRecord>('cuttingRecords'), db.getAll<WireCutListItem>('wireCutList')]);
-      setRecords(r.sort((a, b) => b.timestamp - a.timestamp));
-      setWireList(wl.sort((a, b) => (a.position || 0) - (b.position || 0)));
-    } catch (err) { console.error(err); } finally { setLoading(false); }
-  };
+  }, [isReady, db, loadAllData]);
 
   const stats = useMemo(() => calculateStats(records), [records]);
   const filtered = useMemo(() => filterRecords(records, searchTerm, filterField, dateFrom, dateTo), [records, searchTerm, filterField, dateFrom, dateTo]);

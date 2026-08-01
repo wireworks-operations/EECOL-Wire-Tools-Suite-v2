@@ -58,7 +58,7 @@ const SingleCutForm: React.FC<FormProps> = ({ formData, setFormData, onImportCal
             <label className="flex items-center space-x-2 cursor-pointer">
                 <input type="checkbox" checked={!!(formData as any)[field.id]} onChange={e => {
                     const checked = e.target.checked;
-                    let updates: any = { [field.id]: checked };
+                    const updates: any = { [field.id]: checked };
                     if (field.id === 'singleUnitCut' && checked) {
                         updates.cutLength = 1;
                         updates.endingMark = null;

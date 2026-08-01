@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { useDatabase } from '../../hooks/useDatabase';
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, ArcElement, PointElement, LineElement } from 'chart.js';
-import { Bar, Pie, Line } from 'react-chartjs-2';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, ArcElement, PointElement, LineElement);
 
@@ -9,13 +8,7 @@ const LiveStatistics: React.FC = () => {
   const { db, isReady } = useDatabase();
   const [data, setData] = useState<any>(null);
 
-  useEffect(() => {
-    if (isReady && db) {
-      loadStats();
-    }
-  }, [isReady, db]);
-
-  const loadStats = async () => {
+  const loadStats = useCallback(async () => {
     if (!db) return;
     const inventory = await db.getAll('inventoryRecords');
     const cuts = await db.getAll('cuttingRecords');
@@ -33,7 +26,13 @@ const LiveStatistics: React.FC = () => {
         topCustomer: '-',
         topProduct: '-'
     });
-  };
+  }, [db]);
+
+  useEffect(() => {
+    if (isReady && db) {
+      loadStats();
+    }
+  }, [isReady, db, loadStats]);
 
   return (
     <div className="flex-1 flex flex-col items-center p-2 animate-entrance overflow-y-auto pb-24 text-left">

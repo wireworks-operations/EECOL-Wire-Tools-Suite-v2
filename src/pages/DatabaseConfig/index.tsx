@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { useDatabase } from '../../hooks/useDatabase';
 import { EECOLIndexedDB } from '../../services/database/core';
 
@@ -8,11 +8,7 @@ const DatabaseConfig: React.FC = () => {
     total: 0, cutting: 0, inventory: 0, marks: 0, stopmarks: 0, reels: 0, wireList: 0
   });
 
-  useEffect(() => {
-    if (isReady && db) loadStats();
-  }, [isReady, db]);
-
-  const loadStats = async () => {
+  const loadStats = useCallback(async () => {
     if (!db) return;
     const [c, i, m, s, r, w] = await Promise.all([
         db.getAll('cuttingRecords'), db.getAll('inventoryRecords'),
@@ -24,7 +20,11 @@ const DatabaseConfig: React.FC = () => {
         cutting: c.length, inventory: i.length, marks: m.length,
         stopmarks: s.length, reels: r.length, wireList: w.length
     });
-  };
+  }, [db]);
+
+  useEffect(() => {
+    if (isReady && db) loadStats();
+  }, [isReady, db, loadStats]);
 
   return (
     <div className="flex-1 flex flex-col items-center p-2 animate-entrance overflow-y-auto pb-24 text-left">
