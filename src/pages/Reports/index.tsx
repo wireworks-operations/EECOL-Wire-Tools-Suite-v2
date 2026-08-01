@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, ArcElement, PointElement, LineElement } from 'chart.js';
-import { Bar, Line, Pie } from 'react-chartjs-2';
 import { useDatabase } from '../../hooks/useDatabase';
 import { CuttingRecord } from '../../types/database';
 

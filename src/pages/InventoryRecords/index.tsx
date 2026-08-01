@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useDatabase } from '../../hooks/useDatabase';
 import { InventoryRecord } from '../../types/database';
 import InventoryItem from './components/InventoryItem';
@@ -10,7 +10,6 @@ import { normalizeId, stewardRecord } from '../../utils/stewardship';
 const InventoryRecords: React.FC = () => {
   const { db, isReady } = useDatabase();
   const [items, setItems] = useState<InventoryRecord[]>([]);
-  const [loading, setLoading] = useState(true);
   const [showDataControls, setShowDataControls] = useState(false);
   const [statsOpen, setStatsOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -31,17 +30,15 @@ const InventoryRecords: React.FC = () => {
 
   const [formData, setFormData] = useState<Partial<InventoryRecord>>(initialForm);
 
-  useEffect(() => {
-    if (isReady && db) loadItems();
-  }, [isReady, db]);
-
-  const loadItems = async () => {
+  const loadItems = useCallback(async () => {
     if (!db) return;
-    setLoading(true);
     const data = await db.getAll<InventoryRecord>('inventoryRecords');
     setItems(data.sort((a, b) => b.timestamp - a.timestamp));
-    setLoading(false);
-  };
+  }, [db]);
+
+  useEffect(() => {
+    if (isReady && db) loadItems();
+  }, [isReady, db, loadItems]);
 
   const handleAddItem = async () => {
     if (!db) return;

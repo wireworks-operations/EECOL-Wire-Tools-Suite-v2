@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
-import { useDatabase } from '../hooks/useDatabase';
 
 const ReelLabels: React.FC = () => {
-  const { db } = useDatabase();
   const [formData, setFormData] = useState({
     wireId: '', length: '', lengthUnit: 'm',
     lineCode: '', coreDiameter: '', flangeDiameter: '', traverseWidth: '',

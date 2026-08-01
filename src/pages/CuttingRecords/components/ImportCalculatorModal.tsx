@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useDatabase } from '../../../hooks/useDatabase';
 
 interface ImportCalculatorModalProps {
@@ -14,13 +14,7 @@ const ImportCalculatorModal: React.FC<ImportCalculatorModalProps> = ({ isOpen, o
   const [selectedMarkId, setSelectedMarkId] = useState('');
   const [selectedStopId, setSelectedStopId] = useState('');
 
-  useEffect(() => {
-    if (isOpen && isReady && db) {
-      loadHistory();
-    }
-  }, [isOpen, isReady, db]);
-
-  const loadHistory = async () => {
+  const loadHistory = useCallback(async () => {
     try {
       const [markRecords, stopRecords] = await Promise.all([
         db!.getAll('markConverter'),
@@ -43,7 +37,13 @@ const ImportCalculatorModal: React.FC<ImportCalculatorModalProps> = ({ isOpen, o
     } catch (err) {
       console.error('Failed to load history:', err);
     }
-  };
+  }, [db]);
+
+  useEffect(() => {
+    if (isOpen && isReady && db) {
+      loadHistory();
+    }
+  }, [isOpen, isReady, db, loadHistory]);
 
   const handleImportMark = () => {
     const selected = markHistory.find(h => h.id === selectedMarkId);

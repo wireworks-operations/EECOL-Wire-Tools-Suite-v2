@@ -1,17 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { useDatabase } from '../hooks/useDatabase';
 
 const MaintenanceNotification: React.FC = () => {
   const { db, isReady } = useDatabase();
   const [status, setStatus] = useState<{ icon: string; bg: string; text: string } | null>(null);
 
-  useEffect(() => {
-    if (isReady && db) {
-      checkStatus();
-    }
-  }, [isReady, db]);
-
-  const checkStatus = async () => {
+  const checkStatus = useCallback(async () => {
     try {
       const data = await db!.getAll<any>('maintenanceLogs');
       const today = new Date().toISOString().split('T')[0];
@@ -36,7 +30,13 @@ const MaintenanceNotification: React.FC = () => {
     } catch (err) {
       console.error(err);
     }
-  };
+  }, [db]);
+
+  useEffect(() => {
+    if (isReady && db) {
+      checkStatus();
+    }
+  }, [isReady, db, checkStatus]);
 
   if (!status) return null;
 
