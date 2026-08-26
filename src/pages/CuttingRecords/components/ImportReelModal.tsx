@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useDatabase } from '../../../hooks/useDatabase';
 
 interface ImportReelModalProps {
@@ -12,13 +12,7 @@ const ImportReelModal: React.FC<ImportReelModalProps> = ({ isOpen, onClose, onIm
   const [reelHistory, setReelHistory] = useState<any[]>([]);
   const [selectedId, setSelectedId] = useState('');
 
-  useEffect(() => {
-    if (isOpen && isReady && db) {
-      loadHistory();
-    }
-  }, [isOpen, isReady, db]);
-
-  const loadHistory = async () => {
+  const loadHistory = useCallback(async () => {
     try {
       const records = await db!.getAll('reelcapacityEstimator');
       setReelHistory(
@@ -30,7 +24,13 @@ const ImportReelModal: React.FC<ImportReelModalProps> = ({ isOpen, onClose, onIm
     } catch (err) {
       console.error('Failed to load history:', err);
     }
-  };
+  }, [db]);
+
+  useEffect(() => {
+    if (isOpen && isReady && db) {
+      loadHistory();
+    }
+  }, [isOpen, isReady, db, loadHistory]);
 
   const handleImport = () => {
     const selected = reelHistory.find(h => h.id === selectedId);

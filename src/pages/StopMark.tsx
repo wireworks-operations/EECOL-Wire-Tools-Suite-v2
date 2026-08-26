@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { useDatabase } from '../hooks/useDatabase';
+import { useToast } from '../components/ToastContext';
 
 const StopMarkCalculator: React.FC = () => {
   const { db } = useDatabase();
+  const { showToast } = useToast();
   const [startValue, setStartValue] = useState(0);
   const [startUnit, setStartUnit] = useState<'m' | 'ft'>('m');
   const [cutLength, setCutLength] = useState(0);
@@ -59,7 +61,7 @@ const StopMarkCalculator: React.FC = () => {
       unit: startUnit,
       timestamp: Date.now()
     });
-    alert('Saved for Cutting Records.');
+    showToast('Saved for Cutting Records.', 'success');
   };
 
   return (
@@ -109,7 +111,7 @@ const StopMarkCalculator: React.FC = () => {
                   <option value="offset_foot">1 Foot In (1 Foot Offset)</option>
                   <option value="custom">Custom Offset</option>
                 </select>
-                <p className="text-xs text-gray-500 mt-1 italic">The offset unit (1 ft or 1 m) is based on the 'Starting Mark' unit.</p>
+                <p className="text-xs text-gray-500 mt-1 italic">The offset unit (1 ft or 1 m) is based on the &apos;Starting Mark&apos; unit.</p>
               </div>
               <div className={`flex-1 ${reference !== 'custom' && 'invisible'}`}>
                 <label className="block text-xs font-semibold mb-1 text-eecol-blue">Custom Offset Value & Unit</label>

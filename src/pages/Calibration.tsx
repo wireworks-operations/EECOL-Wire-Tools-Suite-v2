@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useDatabase } from '../hooks/useDatabase';
 import { normalizeId } from '../utils/stewardship';
+import { useToast } from '../components/ToastContext';
 
 const machines = [
   'Manual Hand Coiler', 'Green Elec Coiler', 'Blue Elec Coiler',
@@ -10,16 +11,11 @@ const machines = [
 
 const Calibration: React.FC = () => {
   const { db, isReady } = useDatabase();
+  const { showToast } = useToast();
   const [measurements, setMeasurements] = useState<Record<string, any[]>>({});
   const [inputs, setInputs] = useState<Record<string, { tape: string, counter: string }>>({});
 
-  useEffect(() => {
-    if (isReady && db) {
-      loadAllMeasurements();
-    }
-  }, [isReady, db]);
-
-  const loadAllMeasurements = async () => {
+  const loadAllMeasurements = useCallback(async () => {
     const data: Record<string, any[]> = {};
     const allMs = await db!.getAll('calibrationMeasurements');
     for (const m of machines) {
@@ -30,7 +26,13 @@ const Calibration: React.FC = () => {
         .slice(0, 3);
     }
     setMeasurements(data);
-  };
+  }, [db]);
+
+  useEffect(() => {
+    if (isReady && db) {
+      loadAllMeasurements();
+    }
+  }, [isReady, db, loadAllMeasurements]);
 
   const calculateVariance = (tape: number, counter: number) => {
     if (!tape || !counter) return '0.00%';
@@ -41,7 +43,7 @@ const Calibration: React.FC = () => {
   const handleSave = async (machineName: string) => {
     const input = inputs[machineName];
     if (!input || !input.tape || !input.counter) {
-        alert('Please enter both tape and counter readings.');
+        showToast('Please enter both tape and counter readings.', 'warning');
         return;
     }
 
@@ -61,7 +63,7 @@ const Calibration: React.FC = () => {
 
     setInputs({ ...inputs, [machineName]: { tape: '', counter: '' } });
     loadAllMeasurements();
-    alert('Calibration point saved successfully.');
+    showToast('Calibration point saved successfully.', 'success');
   };
 
   return (

@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDatabase } from '../hooks/useDatabase';
+import { useToast } from '../components/ToastContext';
 
 const Maintenance: React.FC = () => {
   const { db } = useDatabase();
+  const { showToast } = useToast();
   const [inspector, setInspector] = useState('');
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
   const [checklist, setChecklist] = useState<Record<string, 'ok' | 'ng' | null>>({
@@ -22,7 +24,7 @@ const Maintenance: React.FC = () => {
 
   const handleComplete = async () => {
     if (!inspector) {
-      alert('Please enter inspector name.');
+      showToast('Please enter inspector name.', 'warning');
       return;
     }
     const allChecked = Object.values(checklist).every(v => v !== null);
@@ -39,7 +41,7 @@ const Maintenance: React.FC = () => {
         comments,
         timestamp: Date.now()
       });
-      alert('Maintenance checklist completed and saved to database.');
+      showToast('Maintenance checklist completed and saved to database.', 'success');
       // Optional: Reset form
       setInspector('');
       setComments('');

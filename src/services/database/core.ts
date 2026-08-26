@@ -1,5 +1,3 @@
-import { CuttingRecord, InventoryRecord, User, Notification, MaintenanceLog, ToolRecord, MultiCutPlannerRecord, CalibrationMeasurement, WireCutListItem } from '../../types/database';
-
 export class EECOLIndexedDB {
   static instance: EECOLIndexedDB | null = null;
   static DATABASE_VERSION = 8;
@@ -32,13 +30,12 @@ export class EECOLIndexedDB {
       };
       request.onupgradeneeded = (event) => {
         const db = (event.target as IDBOpenDBRequest).result;
-        const transaction = (event.target as IDBOpenDBRequest).transaction!;
-        this.createObjectStores(db, transaction);
+        this.createObjectStores(db);
       };
     });
   }
 
-  private createObjectStores(db: IDBDatabase, transaction: IDBTransaction) {
+  private createObjectStores(db: IDBDatabase) {
     const stores = {
       cuttingRecords: { keyPath: 'id', indexes: ['timestamp', 'cutterName', 'wireId', 'orderNumber', 'customerName'] },
       inventoryRecords: { keyPath: 'id', indexes: ['wireType', 'personName', 'productCode', 'lineCode', 'actualLength', 'updatedAt', 'timestamp'] },

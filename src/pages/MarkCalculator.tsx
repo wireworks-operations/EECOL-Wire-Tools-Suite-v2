@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { useDatabase } from '../hooks/useDatabase';
+import { useToast } from '../components/ToastContext';
 
 const MarkCalculator: React.FC = () => {
   const { db } = useDatabase();
+  const { showToast } = useToast();
   const [start, setStart] = useState<number>(0);
   const [end, setEnd] = useState<number>(0);
   const [unit, setUnit] = useState<'m' | 'ft'>('m');
@@ -21,7 +23,7 @@ const MarkCalculator: React.FC = () => {
       unit,
       timestamp: Date.now()
     });
-    alert('Saved for import into Cutting Records.');
+    showToast('Saved for import into Cutting Records.', 'success');
   };
 
   return (

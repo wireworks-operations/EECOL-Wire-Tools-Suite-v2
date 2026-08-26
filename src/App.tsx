@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
+import { ToastProvider } from './components/Toast';
 import Home from './pages/Home';
 import CuttingRecords from './pages/CuttingRecords';
 import InventoryRecords from './pages/InventoryRecords/index';
@@ -24,7 +25,8 @@ import UsefulTool from './pages/UsefulTool';
 function App() {
   return (
     <Router basename="/EECOL-Wire-Tools-Suite-v2">
-      <Layout>
+      <ToastProvider>
+        <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/cutting-records" element={<CuttingRecords />} />
@@ -48,6 +50,7 @@ function App() {
           <Route path="/useful-tool" element={<UsefulTool />} />
         </Routes>
       </Layout>
+      </ToastProvider>
     </Router>
   );
 }

@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { useDatabase } from '../hooks/useDatabase';
 import { normalizeOrderNumber, normalizeId } from '../utils/stewardship';
+import { useToast } from '../components/ToastContext';
 
 const ShippingManifest: React.FC = () => {
   const { db } = useDatabase();
+  const { showToast } = useToast();
   const [formData, setFormData] = useState({
     customerName: '', date: new Date().toISOString().split('T')[0],
     wireId: '', targetAmount: '', targetAmountUnit: 'm',
@@ -30,7 +32,7 @@ const ShippingManifest: React.FC = () => {
             targetAmountUnit: last.cutLengthUnit || 'm',
             orderNumber: normalizeOrderNumber(last.orderNumber || '')
         });
-        alert('Last order details pulled from records.');
+        showToast('Last order details pulled from records.', 'info');
     }
   };
 

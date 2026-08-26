@@ -21,15 +21,14 @@ const ReelSize: React.FC = () => {
   }, [isReady, db]);
 
   const calculate = () => {
-    const targetM = inputs.targetUnit === 'm' ? inputs.target : inputs.target / METERS_TO_FEET;
     const dM = toMeters(inputs.wireD, inputs.wireDUnit);
     const fM = toMeters(inputs.freeboard, inputs.freeboardUnit);
 
     // Reversed heuristic search
     // We try to find a balanced reel where h ≈ dc / 1.5 and traverse ≈ flange * 0.6
-    let bestDc = 15;
-    let bestW = 18;
-    let bestDf = 30;
+    const bestDc = 15;
+    const bestW = 18;
+    const bestDf = 30;
 
     // Check saved reels first
     const recommendations = savedReels.map(r => {
@@ -134,11 +133,11 @@ const ReelSize: React.FC = () => {
                     <div className="grid grid-cols-2 gap-4 text-center">
                         <div className="bg-white p-2 rounded shadow-sm">
                             <p className="text-[10px] font-semibold text-gray-500 uppercase">Flange Diameter</p>
-                            <p className="text-lg font-bold text-eecol-blue">{result.theoretical.flange}"</p>
+                            <p className="text-lg font-bold text-eecol-blue">{result.theoretical.flange}&quot;</p>
                         </div>
                         <div className="bg-white p-2 rounded shadow-sm">
                             <p className="text-[10px] font-semibold text-gray-500 uppercase">Core Diameter</p>
-                            <p className="text-lg font-bold text-eecol-blue">{result.theoretical.core}"</p>
+                            <p className="text-lg font-bold text-eecol-blue">{result.theoretical.core}&quot;</p>
                         </div>
                         <div className="col-span-2 bg-white p-2 rounded shadow-sm">
                             <p className="text-[10px] font-semibold text-gray-500 uppercase">Working Capacity</p>

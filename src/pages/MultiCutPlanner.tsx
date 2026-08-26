@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useDatabase } from '../hooks/useDatabase';
 import { useHistory } from './CuttingRecords/hooks/useHistory';
 import { normalizeId, normalizeOrderNumber, stewardRecord } from '../utils/stewardship';
+import { useToast } from '../components/ToastContext';
 
 interface CutPlan {
   id: string;
@@ -13,6 +14,7 @@ interface CutPlan {
 
 const MultiCutPlanner: React.FC = () => {
   const { db, isReady } = useDatabase();
+  const { showToast } = useToast();
   const { state: plans, setState: setPlans, undo, redo, canUndo, canRedo } = useHistory<CutPlan[]>([]);
   const [wireId, setWireId] = useState('');
   const [totalLength, setTotalLength] = useState(0);
@@ -20,11 +22,18 @@ const MultiCutPlanner: React.FC = () => {
   const [newCutLength, setNewCutLength] = useState(0);
   const [newOrderNumber, setNewOrderNumber] = useState('');
 
+  const loadPlans = React.useCallback(async () => {
+    if (db) {
+      const data = await db.getAll<CutPlan>('multicutPlanner');
+      setPlans(data.sort((a, b) => b.timestamp - a.timestamp));
+    }
+  }, [db, setPlans]);
+
   useEffect(() => {
     if (isReady && db) {
-      db.getAll<CutPlan>('multicutPlanner').then(data => setPlans(data.sort((a,b) => b.timestamp - a.timestamp)));
+      loadPlans();
     }
-  }, [isReady, db]);
+  }, [isReady, db, loadPlans]);
 
   const addCut = () => {
     if (newCutLength <= 0) return;
@@ -53,7 +62,7 @@ const MultiCutPlanner: React.FC = () => {
     setWireId('');
     setTotalLength(0);
     setCuts([]);
-    alert('Cut plan saved successfully!');
+    showToast('Cut plan saved successfully!', 'success');
   };
 
   const deletePlan = async (id: string) => {
