@@ -1,9 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { toMeters, calculateCapacity, METERS_TO_FEET } from './utils/logic';
-import { useDatabase } from '../../hooks/useDatabase';
 
 const ReelCapacity: React.FC = () => {
-  const { db } = useDatabase();
   const [inputs, setInputs] = useState({
     target: 300, targetUnit: 'm',
     core: 0, coreUnit: 'in',
@@ -146,7 +144,7 @@ const ReelCapacity: React.FC = () => {
 
                 <div className="bg-gray-50 border border-gray-200 rounded-lg p-3 text-[10px] text-gray-600 space-y-1">
                     <p className="font-bold text-gray-800">ℹ️ Why Dead Wraps Matter</p>
-                    <p className="italic">The first 3 layers are "dead wraps" - physically present but unusable due to winding mechanics. They ensure proper tension and stability for the working layers above.</p>
+                    <p className="italic">The first 3 layers are &quot;dead wraps&quot; - physically present but unusable due to winding mechanics. They ensure proper tension and stability for the working layers above.</p>
                 </div>
 
                 <div className="space-y-1 mt-4">

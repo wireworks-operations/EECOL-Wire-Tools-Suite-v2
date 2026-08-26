@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import MaintenanceNotification from '../components/MaintenanceNotification';
+import CollapsibleInfo from '../components/CollapsibleInfo';
 
 interface ToolCardProps {
   to: string;
@@ -76,8 +77,7 @@ const Home: React.FC = () => {
       </div>
 
       {/* Protocol Section */}
-      <section className="mb-6 p-4 bg-white rounded-3xl shadow-xl animate-entrance delay-400">
-        <h3 className="text-lg font-bold text-eecol-blue mb-2 text-center">Wire Cut Consistency Protocol</h3>
+      <CollapsibleInfo title="Wire Cut Consistency Protocol" icon="📋" defaultOpen={false}>
         <p className="text-sm text-gray-700 mb-2 text-center">
             Maintaining mark consistency is critical for minimizing inventory chaos and ensuring the next user can easily perform a reliable cut.
             All cuts must be performed based on the starting position of the measured mark.
@@ -86,7 +86,7 @@ const Home: React.FC = () => {
         <div className="space-y-3 mt-3">
             <div className="p-3 bg-green-50/50 border-l-4 border-green-600 rounded-3xl">
                 <h4 className="font-semibold text-sm text-green-700 mb-1">Scenario 1: Mark at the Tip (Preferred Method)</h4>
-                <p className="text-xs text-gray-700">The current wire mark (e.g., 5m) is at the tip of the wire, aligned with the machine's zero point (Marking Reference: <strong>At the Tip</strong>).</p>
+                <p className="text-xs text-gray-700">The current wire mark (e.g., 5m) is at the tip of the wire, aligned with the machine&apos;s zero point (Marking Reference: <strong>At the Tip</strong>).</p>
                 <p className="text-sm font-bold text-gray-800 mt-1">Action: Cut the wire just <strong>BEFORE</strong> the next digit up.</p>
                 <p className="text-xs italic text-gray-600 mt-1">
                     Example: If you start at 5 and want 5 units, you cut right <strong>before</strong> the 6 mark. This ensures the 6 mark is now at the new tip for the next cut.
@@ -103,8 +103,8 @@ const Home: React.FC = () => {
             </div>
         </div>
 
-        <p className="text-xs text-gray-700 mt-3 text-center"><strong>Goal:</strong> Use Scenario 1 whenever possible. If Scenario 2 is used, the next person <strong>must</strong> use the wire cut tool's 1-meter offset feature to properly estimate the desired length, as the mark will not be at the tip.</p>
-      </section>
+        <p className="text-xs text-gray-700 mt-3 text-center"><strong>Goal:</strong> Use Scenario 1 whenever possible. If Scenario 2 is used, the next person <strong>must</strong> use the wire cut tool&apos;s 1-meter offset feature to properly estimate the desired length, as the mark will not be at the tip.</p>
+      </CollapsibleInfo>
 
       <MaintenanceNotification />
 

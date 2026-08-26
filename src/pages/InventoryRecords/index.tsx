@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useDatabase } from '../../hooks/useDatabase';
 import { InventoryRecord } from '../../types/database';
 import InventoryItem from './components/InventoryItem';
@@ -6,11 +6,12 @@ import InventoryStats from './components/InventoryStats';
 import { calculateInventoryStats } from './utils/logic';
 import { exportInventoryToCSV } from './utils/export';
 import { normalizeId, stewardRecord } from '../../utils/stewardship';
+import { useToast } from '../../components/ToastContext';
 
 const InventoryRecords: React.FC = () => {
   const { db, isReady } = useDatabase();
+  const { showToast } = useToast();
   const [items, setItems] = useState<InventoryRecord[]>([]);
-  const [loading, setLoading] = useState(true);
   const [showDataControls, setShowDataControls] = useState(false);
   const [statsOpen, setStatsOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -31,17 +32,15 @@ const InventoryRecords: React.FC = () => {
 
   const [formData, setFormData] = useState<Partial<InventoryRecord>>(initialForm);
 
-  useEffect(() => {
-    if (isReady && db) loadItems();
-  }, [isReady, db]);
-
-  const loadItems = async () => {
+  const loadItems = useCallback(async () => {
     if (!db) return;
-    setLoading(true);
     const data = await db.getAll<InventoryRecord>('inventoryRecords');
     setItems(data.sort((a, b) => b.timestamp - a.timestamp));
-    setLoading(false);
-  };
+  }, [db]);
+
+  useEffect(() => {
+    if (isReady && db) loadItems();
+  }, [isReady, db, loadItems]);
 
   const handleAddItem = async () => {
     if (!db) return;
@@ -64,10 +63,10 @@ const InventoryRecords: React.FC = () => {
     if (editingId) {
       setItems(items.map(i => i.id === editingId ? item : i));
       setEditingId(null);
-      alert('Inventory item updated successfully!');
+      showToast('Inventory item updated successfully!', 'success');
     } else {
       setItems([item, ...items]);
-      alert('Inventory item added successfully!');
+      showToast('Inventory item added successfully!', 'success');
     }
 
     setFormData(initialForm);

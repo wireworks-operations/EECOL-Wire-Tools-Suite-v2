@@ -9,12 +9,12 @@ describe('EECOLIndexedDB Migrations', () => {
     // Setup v1
     await new Promise<void>((resolve, reject) => {
       const request = indexedDB.open(dbName, 1);
-      request.onupgradeneeded = (event) => {
+      request.onupgradeneeded = () => {
         const db = request.result;
         db.createObjectStore('settings', { keyPath: 'name' });
         db.createObjectStore('cuttingRecords', { keyPath: 'id' });
       };
-      request.onsuccess = (event) => {
+      request.onsuccess = () => {
         const db = request.result;
         const tx = db.transaction(['cuttingRecords', 'settings'], 'readwrite');
         tx.objectStore('cuttingRecords').put({ id: 'old-1', wireId: 'OLD-WIRE' });
