@@ -21,13 +21,15 @@ describe('Data Stewardship Utility', () => {
       orderNumber: 'ibt-123',
       wireId: '  teck90  ',
       customerName: 'smith',
+      cutterName: ' john doe ',
       otherField: 'KeepMe'
     };
-    const stewarded = stewardRecord(record, ['orderNumber', 'wireId', 'customerName']);
+    const stewarded = stewardRecord(record, ['orderNumber', 'wireId', 'customerName', 'cutterName']);
 
     expect(stewarded.orderNumber).toBe('IBT123');
     expect(stewarded.wireId).toBe('TECK90');
     expect(stewarded.customerName).toBe('SMITH');
+    expect(stewarded.cutterName).toBe('JOHN DOE');
     expect(stewarded.otherField).toBe('KeepMe');
   });
 });

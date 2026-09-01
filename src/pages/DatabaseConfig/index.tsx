@@ -1,8 +1,11 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { useDatabase } from '../../hooks/useDatabase';
 import { EECOLIndexedDB } from '../../services/database/core';
+import { useToast } from '../../components/ToastContext';
 
 const DatabaseConfig: React.FC = () => {
+  const { showToast } = useToast();
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const { db, isReady } = useDatabase();
   const [stats, setStats] = useState<any>({
     total: 0, cutting: 0, inventory: 0, marks: 0, stopmarks: 0, reels: 0, wireList: 0
@@ -66,7 +69,14 @@ const DatabaseConfig: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <button className="px-4 py-2 bg-green-500 text-white font-bold rounded-3xl shadow-md btn-tactile uppercase text-xs">Export to JSON</button>
                 <button className="px-4 py-2 bg-blue-500 text-white font-bold rounded-3xl shadow-md btn-tactile uppercase text-xs">Import from JSON</button>
-                <button onClick={async () => {if(confirm('Delete entire database?')){await EECOLIndexedDB.deleteDatabase(); window.location.reload();}}} className="px-4 py-2 bg-red-500 text-white font-bold rounded-3xl shadow-md btn-tactile uppercase text-xs">Delete Database</button>
+                {confirmDelete ? (
+                  <div className="flex items-center gap-2">
+                    <button onClick={async () => { await EECOLIndexedDB.deleteDatabase(); showToast('Database deleted. Reloading...', 'info'); setTimeout(() => window.location.reload(), 1000); }} className="px-4 py-2 bg-red-700 text-white font-bold rounded-3xl shadow-md btn-tactile uppercase text-xs">Confirm Delete</button>
+                    <button onClick={() => setConfirmDelete(false)} className="px-4 py-2 bg-gray-400 text-white font-bold rounded-3xl shadow-md btn-tactile uppercase text-xs">Cancel</button>
+                  </div>
+                ) : (
+                  <button onClick={() => setConfirmDelete(true)} className="px-4 py-2 bg-red-500 text-white font-bold rounded-3xl shadow-md btn-tactile uppercase text-xs">Delete Database</button>
+                )}
             </div>
         </div>
       </div>

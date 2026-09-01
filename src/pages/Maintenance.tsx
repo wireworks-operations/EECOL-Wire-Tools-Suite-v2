@@ -28,8 +28,8 @@ const Maintenance: React.FC = () => {
       return;
     }
     const allChecked = Object.values(checklist).every(v => v !== null);
-    if (!allChecked && !confirm('Some items are not checked. Save anyway?')) {
-        return;
+    if (!allChecked) {
+      showToast('Note: Some items were saved unchecked.', 'info');
     }
 
     if (db) {
@@ -74,12 +74,12 @@ const Maintenance: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
             <div className="bg-white p-3 rounded-3xl shadow-inner border border-gray-200">
-                <label className="block text-[10px] font-bold text-gray-500 uppercase mb-1">Inspected By</label>
-                <input value={inspector} onChange={e => setInspector(e.target.value.toUpperCase())} className="input-premium w-full font-bold uppercase" placeholder="YOUR NAME" />
+                <label htmlFor="inspector" className="block text-[10px] font-bold text-gray-500 uppercase mb-1">Inspected By</label>
+                <input id="inspector" value={inspector} onChange={e => setInspector(e.target.value.toUpperCase())} className="input-premium w-full font-bold uppercase" placeholder="YOUR NAME" />
             </div>
             <div className="bg-white p-3 rounded-3xl shadow-inner border border-gray-200">
-                <label className="block text-[10px] font-bold text-gray-500 uppercase mb-1">Date</label>
-                <input type="date" value={date} onChange={e => setDate(e.target.value)} className="input-premium w-full font-bold" />
+                <label htmlFor="maintenance-date" className="block text-[10px] font-bold text-gray-500 uppercase mb-1">Date</label>
+                <input id="maintenance-date" type="date" value={date} onChange={e => setDate(e.target.value)} className="input-premium w-full font-bold" />
             </div>
         </div>
 

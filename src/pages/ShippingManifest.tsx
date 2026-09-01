@@ -48,23 +48,23 @@ const ShippingManifest: React.FC = () => {
             <h3 className="text-lg font-bold mb-3 text-eecol-blue text-center uppercase">📏 Reel Dimensions</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                 <div>
-                    <label className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Core Diameter</label>
+                    <label htmlFor="coreDiameter" className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Core Diameter</label>
                     <div className="flex space-x-1">
-                        <input value={formData.coreDiameter} onChange={e => setFormData({...formData, coreDiameter: e.target.value})} placeholder="0" className="input-premium w-full text-sm font-bold" />
+                        <input id="coreDiameter" value={formData.coreDiameter} onChange={e => setFormData({...formData, coreDiameter: e.target.value})} placeholder="0" className="input-premium w-full text-sm font-bold" />
                         <select value={formData.coreUnit} onChange={e => setFormData({...formData, coreUnit: e.target.value})} className="input-premium w-auto bg-white font-bold"><option value="in">in</option><option value="cm">cm</option></select>
                     </div>
                 </div>
                 <div>
-                    <label className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Flange Diameter</label>
+                    <label htmlFor="flangeDiameter" className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Flange Diameter</label>
                     <div className="flex space-x-1">
-                        <input value={formData.flangeDiameter} onChange={e => setFormData({...formData, flangeDiameter: e.target.value})} placeholder="0" className="input-premium w-full text-sm font-bold" />
+                        <input id="flangeDiameter" value={formData.flangeDiameter} onChange={e => setFormData({...formData, flangeDiameter: e.target.value})} placeholder="0" className="input-premium w-full text-sm font-bold" />
                         <select value={formData.flangeUnit} onChange={e => setFormData({...formData, flangeUnit: e.target.value})} className="input-premium w-auto bg-white font-bold"><option value="in">in</option><option value="cm">cm</option></select>
                     </div>
                 </div>
                 <div>
-                    <label className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Traverse Width</label>
+                    <label htmlFor="traverseWidth" className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Traverse Width</label>
                     <div className="flex space-x-1">
-                        <input value={formData.traverseWidth} onChange={e => setFormData({...formData, traverseWidth: e.target.value})} placeholder="0" className="input-premium w-full text-sm font-bold" />
+                        <input id="traverseWidth" value={formData.traverseWidth} onChange={e => setFormData({...formData, traverseWidth: e.target.value})} placeholder="0" className="input-premium w-full text-sm font-bold" />
                         <select value={formData.traverseUnit} onChange={e => setFormData({...formData, traverseUnit: e.target.value})} className="input-premium w-auto bg-white font-bold"><option value="in">in</option><option value="cm">cm</option></select>
                     </div>
                 </div>
@@ -75,36 +75,36 @@ const ShippingManifest: React.FC = () => {
             <h3 className="text-lg font-bold mb-3 text-eecol-blue text-center uppercase">👤 Shipping Information</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                 <div>
-                    <label className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Customer Name / Branch</label>
-                    <input value={formData.customerName} onChange={e => setFormData({...formData, customerName: normalizeId(e.target.value)})} placeholder="EECOL CUSTOMER" className="input-premium w-full font-bold uppercase text-sm" />
+                    <label htmlFor="customerName" className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Customer Name / Branch</label>
+                    <input id="customerName" value={formData.customerName} onChange={e => setFormData({...formData, customerName: normalizeId(e.target.value)})} placeholder="EECOL CUSTOMER" className="input-premium w-full font-bold uppercase text-sm" />
                 </div>
                 <div>
-                    <label className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Date</label>
-                    <input type="date" value={formData.date} onChange={e => setFormData({...formData, date: e.target.value})} className="input-premium w-full font-bold text-sm" />
+                    <label htmlFor="date" className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Date</label>
+                    <input id="date" type="date" value={formData.date} onChange={e => setFormData({...formData, date: e.target.value})} className="input-premium w-full font-bold text-sm" />
                 </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                 <div>
-                    <label className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Wire ID</label>
-                    <input value={formData.wireId} onChange={e => setFormData({...formData, wireId: normalizeId(e.target.value)})} placeholder="TK6/3CU" className="input-premium w-full font-bold uppercase text-sm" />
+                    <label htmlFor="wireId" className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Wire ID</label>
+                    <input id="wireId" value={formData.wireId} onChange={e => setFormData({...formData, wireId: normalizeId(e.target.value)})} placeholder="TK6/3CU" className="input-premium w-full font-bold uppercase text-sm" />
                 </div>
                 <div>
-                    <label className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Reel Amount</label>
+                    <label htmlFor="targetAmount" className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Reel Amount</label>
                     <div className="flex space-x-1">
-                        <input value={formData.targetAmount} onChange={e => setFormData({...formData, targetAmount: e.target.value})} placeholder="Quantity" className="input-premium w-full font-bold text-sm" />
+                        <input id="targetAmount" value={formData.targetAmount} onChange={e => setFormData({...formData, targetAmount: e.target.value})} placeholder="Quantity" className="input-premium w-full font-bold text-sm" />
                         <select value={formData.targetAmountUnit} onChange={e => setFormData({...formData, targetAmountUnit: e.target.value})} className="input-premium w-auto bg-white font-bold"><option value="m">m</option><option value="ft">ft</option></select>
                     </div>
                 </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Order # / IBT #</label>
-                    <input value={formData.orderNumber} onChange={e => setFormData({...formData, orderNumber: normalizeOrderNumber(e.target.value)})} placeholder="1234567" maxLength={7} className="input-premium w-full font-bold uppercase text-sm" />
+                    <label htmlFor="orderNumber" className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Order # / IBT #</label>
+                    <input id="orderNumber" value={formData.orderNumber} onChange={e => setFormData({...formData, orderNumber: normalizeOrderNumber(e.target.value)})} placeholder="1234567" maxLength={7} className="input-premium w-full font-bold uppercase text-sm" />
                 </div>
                 <div>
-                    <label className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Weight</label>
+                    <label htmlFor="weight" className="block text-xs font-semibold mb-1 text-eecol-blue uppercase">Weight</label>
                     <div className="flex space-x-1">
-                        <input value={formData.weight} onChange={e => setFormData({...formData, weight: e.target.value})} placeholder="Full Weight" className="input-premium w-full font-bold text-sm" />
+                        <input id="weight" value={formData.weight} onChange={e => setFormData({...formData, weight: e.target.value})} placeholder="Full Weight" className="input-premium w-full font-bold text-sm" />
                         <select value={formData.weightUnit} onChange={e => setFormData({...formData, weightUnit: e.target.value})} className="input-premium w-auto bg-white font-bold"><option value="lbs">lbs</option><option value="kg">kg</option></select>
                     </div>
                 </div>
@@ -112,8 +112,8 @@ const ShippingManifest: React.FC = () => {
         </div>
 
         <div className="shadow-xl rounded-3xl p-4 bg-white border border-gray-100">
-            <h3 className="text-lg font-bold mb-3 text-eecol-blue text-center uppercase">📝 Additional Details</h3>
-            <textarea value={formData.customDetails} onChange={e => setFormData({...formData, customDetails: e.target.value})} placeholder="Special instructions..." className="input-premium w-full font-bold h-20 text-sm" />
+            <label htmlFor="customDetails" className="block text-lg font-bold mb-3 text-eecol-blue text-center uppercase">📝 Additional Details</label>
+            <textarea id="customDetails" value={formData.customDetails} onChange={e => setFormData({...formData, customDetails: e.target.value})} placeholder="Special instructions..." className="input-premium w-full font-bold h-20 text-sm" />
         </div>
 
         <div className="pt-2 px-2 flex flex-col sm:flex-row gap-2">
