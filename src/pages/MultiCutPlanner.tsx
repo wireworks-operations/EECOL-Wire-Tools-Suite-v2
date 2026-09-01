@@ -66,9 +66,10 @@ const MultiCutPlanner: React.FC = () => {
   };
 
   const deletePlan = async (id: string) => {
-    if (!db || !confirm('Delete this plan?')) return;
+    if (!db) return;
     await db.delete('multicutPlanner', id);
     setPlans(plans.filter(p => p.id !== id));
+    showToast('Plan deleted successfully.', 'info');
   };
 
   const handleUndo = async () => {

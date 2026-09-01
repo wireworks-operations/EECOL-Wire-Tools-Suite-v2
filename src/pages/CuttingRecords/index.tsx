@@ -10,7 +10,7 @@ import ImportCalculatorModal from './components/ImportCalculatorModal';
 import ImportReelModal from './components/ImportReelModal';
 import { calculateStats, filterRecords } from './utils/logic';
 import { exportToCSV } from './utils/export';
-import { normalizeOrderNumber, normalizeId } from '../../utils/stewardship';
+import { normalizeOrderNumber, normalizeId, stewardRecord } from '../../utils/stewardship';
 import { useToast } from '../../components/ToastContext';
 
 const CuttingRecords: React.FC = () => {
@@ -85,17 +85,15 @@ const CuttingRecords: React.FC = () => {
     if (err) { setError(err); return; }
     setError(null);
 
-    const record: CuttingRecord = {
+    const rawRecord: CuttingRecord = {
       ...formData as CuttingRecord,
       id: editingId || crypto.randomUUID(),
       timestamp: editingId ? records.find(r => r.id === editingId)!.timestamp : Date.now(),
       createdAt: editingId ? records.find(r => r.id === editingId)!.createdAt : Date.now(),
       updatedAt: Date.now(),
-      orderNumber: normalizeOrderNumber(formData.orderNumber || ''),
-      customerName: normalizeId(formData.customerName),
-      wireId: normalizeId(formData.wireId),
-      cutterName: normalizeId(formData.cutterName),
     };
+
+    const record = stewardRecord(rawRecord, ['orderNumber', 'customerName', 'wireId', 'cutterName']);
 
     await db!.put('cuttingRecords', record);
 
@@ -249,7 +247,7 @@ const CuttingRecords: React.FC = () => {
                   setLastJsonExport(Date.now().toString());
               }} className="bg-emerald-600 text-white text-[10px] font-bold py-3 rounded-xl btn-tactile shadow-lg uppercase">JSON Backup</button>
               <button onClick={() => window.print()} className="bg-purple-600 text-white text-[10px] font-bold py-3 rounded-xl btn-tactile shadow-lg uppercase">Print List</button>
-              <button onClick={async () => {if(confirm('Clear ALL cut records? This cannot be undone.')){setRecords([]); await db!.clear('cuttingRecords');}}} className="bg-red-600 text-white text-[10px] font-bold py-3 rounded-xl btn-tactile shadow-lg uppercase">Clear All</button>
+              <button onClick={async () => {setRecords([]); await db!.clear('cuttingRecords'); showToast('All cut records cleared.', 'info');}} className="bg-red-600 text-white text-[10px] font-bold py-3 rounded-xl btn-tactile shadow-lg uppercase">Clear All</button>
             </div>
           )}
         </div>
@@ -264,7 +262,7 @@ const CuttingRecords: React.FC = () => {
              {filtered.length === 0 ? (
                <p className="text-center text-gray-500 italic text-[10px] uppercase font-bold p-8">No cut records found.</p>
              ) : (
-               filtered.map(r => <HistoryItem key={r.id} record={r} onEdit={id => {setEditingId(id); setFormData(records.find(rec => rec.id === id)!); window.scrollTo({top: 0, behavior: 'smooth'});}} onDelete={async id => {if(confirm('Delete record?')){setRecords(records.filter(rec => rec.id !== id)); await db!.delete('cuttingRecords', id)}}} onToggleSystem={async id => {const upd = records.find(rec => rec.id === id)!; upd.isCutInSystem = true; upd.cutInSystemTimestamp = Date.now(); await db!.put('cuttingRecords', upd); setRecords([...records])}} />)
+               filtered.map(r => <HistoryItem key={r.id} record={r} onEdit={id => {setEditingId(id); setFormData(records.find(rec => rec.id === id)!); window.scrollTo({top: 0, behavior: 'smooth'});}} onDelete={async id => {setRecords(records.filter(rec => rec.id !== id)); await db!.delete('cuttingRecords', id); showToast('Record deleted.', 'info');}} onToggleSystem={async id => {const upd = records.find(rec => rec.id === id)!; upd.isCutInSystem = true; upd.cutInSystemTimestamp = Date.now(); await db!.put('cuttingRecords', upd); setRecords([...records])}} />)
              )}
            </div>
         </div>

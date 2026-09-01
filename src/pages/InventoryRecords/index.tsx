@@ -289,7 +289,7 @@ const InventoryRecords: React.FC = () => {
           {showDataControls && (
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2 animate-entrance p-2">
               <button onClick={() => exportInventoryToCSV(items)} className="bg-blue-600 text-white text-[10px] font-bold py-3 rounded-xl btn-tactile shadow-lg uppercase">Export All CSV</button>
-              <button onClick={async () => {if(confirm('Clear ALL inventory records?')){setItems([]); await db!.clear('inventoryRecords');}}} className="bg-red-600 text-white text-[10px] font-bold py-3 rounded-xl btn-tactile shadow-lg uppercase">Clear All Records</button>
+              <button onClick={async () => {setItems([]); await db!.clear('inventoryRecords'); showToast('All inventory records cleared.', 'info');}} className="bg-red-600 text-white text-[10px] font-bold py-3 rounded-xl btn-tactile shadow-lg uppercase">Clear All Records</button>
             </div>
           )}
         </div>
@@ -304,7 +304,7 @@ const InventoryRecords: React.FC = () => {
              {filtered.length === 0 ? (
                <p className="text-center text-gray-500 italic text-xs p-8 uppercase font-bold">No inventory records found.</p>
              ) : (
-               filtered.map(item => <InventoryItem key={item.id} item={item} onEdit={handleEdit} onDelete={async id => {if(confirm('Delete this record?')){setItems(items.filter(i => i.id !== id)); await db!.delete('inventoryRecords', id)}}} />)
+               filtered.map(item => <InventoryItem key={item.id} item={item} onEdit={handleEdit} onDelete={async id => {setItems(items.filter(i => i.id !== id)); await db!.delete('inventoryRecords', id); showToast('Inventory record deleted.', 'info');}} />)
              )}
            </div>
         </div>
